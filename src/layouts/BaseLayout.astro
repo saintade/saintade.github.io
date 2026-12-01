@@ -7,23 +7,24 @@ const path = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <link data-favicon rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link data-favicon rel="icon" type="image/svg+xml" href="/favicon-gold.svg" />
     <title>{title}</title>
     <script is:inline>
-      const savedTheme = localStorage.getItem("theme");
-      const initialFavicon = document.querySelector("[data-favicon]");
-
-      if (savedTheme === "dark") {
-        document.documentElement.removeAttribute("data-theme");
-        initialFavicon?.setAttribute("href", "/favicon-gold.svg");
-      } else {
-        document.documentElement.dataset.theme = "light";
-        initialFavicon?.setAttribute("href", "/favicon.svg");
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector("[data-favicon]")?.setAttribute("href", "/favicon.svg");
+        }
+        if (localStorage.getItem("background") === "texture") {
+          document.documentElement.dataset.background = "texture";
+        }
+      } catch {
+        // The site also works when storage is unavailable.
       }
     </script>
   </head>
@@ -76,9 +77,14 @@ const path = Astro.url.pathname;
             }
           </div>
         </details>
-        <button class="nav-link theme-toggle" type="button" data-theme-toggle>
-          dark
-        </button>
+        <div class="appearance-controls">
+          <button class="nav-link appearance-toggle" type="button" data-theme-toggle>
+            light
+          </button>
+          <button class="nav-link appearance-toggle" type="button" data-background-toggle aria-pressed="true">
+            grid
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -87,10 +93,25 @@ const path = Astro.url.pathname;
     </main>
     <script is:inline>
       const toggle = document.querySelector("[data-theme-toggle]");
+      const backgroundToggle = document.querySelector("[data-background-toggle]");
       const root = document.documentElement;
       const themeFavicon = document.querySelector("[data-favicon]");
 
-      function setTheme(theme, shouldPulse = false) {
+      function savePreference(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // Keep the current choice for this page when storage is unavailable.
+        }
+      }
+
+      function updateThemeToggle() {
+        const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+        toggle.textContent = nextTheme;
+        toggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+      }
+
+      function setTheme(theme) {
         if (theme === "light") {
           root.dataset.theme = "light";
           themeFavicon?.setAttribute("href", "/favicon.svg");
@@ -99,22 +120,35 @@ const path = Astro.url.pathname;
           themeFavicon?.setAttribute("href", "/favicon-gold.svg");
         }
 
-        localStorage.setItem("theme", theme);
-        toggle.textContent = theme === "light" ? "dark" : "light";
-
-        if (shouldPulse) {
-          root.classList.remove("theme-pulse");
-          window.requestAnimationFrame(() => {
-            root.classList.add("theme-pulse");
-            window.setTimeout(() => root.classList.remove("theme-pulse"), 220);
-          });
-        }
+        savePreference("theme", theme);
+        updateThemeToggle();
+        root.classList.remove("theme-pulse");
+        window.requestAnimationFrame(() => {
+          root.classList.add("theme-pulse");
+          window.setTimeout(() => root.classList.remove("theme-pulse"), 220);
+        });
       }
 
-      setTheme(root.dataset.theme === "light" ? "light" : "dark");
+      updateThemeToggle();
 
       toggle.addEventListener("click", () => {
-        setTheme(root.dataset.theme === "light" ? "dark" : "light", true);
+        setTheme(root.dataset.theme === "light" ? "dark" : "light");
+      });
+
+      function updateBackgroundToggle() {
+        backgroundToggle.setAttribute("aria-pressed", String(root.dataset.background !== "texture"));
+      }
+
+      updateBackgroundToggle();
+      backgroundToggle.addEventListener("click", () => {
+        const showGrid = root.dataset.background === "texture";
+        if (showGrid) {
+          delete root.dataset.background;
+        } else {
+          root.dataset.background = "texture";
+        }
+        savePreference("background", showGrid ? "grid" : "texture");
+        updateBackgroundToggle();
       });
 
       const resumeMenu = document.querySelector("[data-resume-menu]");

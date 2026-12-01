@@ -2,7 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeClock from "../components/HomeClock.astro";
-import { currentPlace, homePostLimit } from "../config/site";
+import { homePostLimit } from "../config/site";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -35,10 +35,8 @@ const postSlug = (id: string) => id.replace(/\.md$/, "");
         <a href="https://www.parsons.com/" target="_blank" rel="noreferrer">parsons</a>,
         <a href="https://www.zscaler.com/" target="_blank" rel="noreferrer">zscaler</a>,
         <a href="https://www.hubspot.com/" target="_blank" rel="noreferrer">hubspot</a>,
-        and
         <a href="https://www.apple.com/" target="_blank" rel="noreferrer">apple</a>,
-        with upcoming work at
-        <a href="https://www.microsoft.com/" target="_blank" rel="noreferrer">microsoft</a>
+        <a href="https://www.microsoft.com/" target="_blank" rel="noreferrer">microsoft</a>,
         and
         <a href="https://aws.amazon.com/media-services/elemental/" target="_blank" rel="noreferrer">aws elemental</a>.
       </p>
@@ -46,7 +44,6 @@ const postSlug = (id: string) => id.replace(/\.md$/, "");
         mostly, i like learning how things work underneath the surface and
         building tools around that understanding.
       </p>
-      <p class="wai">wai: {currentPlace.toLowerCase()}</p>
     </div>
     <div class="home-image-slot" aria-hidden="true">
       <HomeClock />

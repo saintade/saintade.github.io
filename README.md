@@ -38,4 +38,4 @@ Resume files live in `public/resume`.
 
 Replace those files with the same names to update the resume menu without touching code. The `.tex` file can be uploaded to Overleaf as the resume template.
 
-The header links, social links, location, clock timezone, and home post limit live in `src/config/site.ts`.
+The header links, social links, clock timezone, and home post limit live in `src/config/site.ts`.
