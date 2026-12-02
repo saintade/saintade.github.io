@@ -11,8 +11,6 @@
   --muted: #9f9483;
   --accent: #d6aa45;
   --line: #24201b;
-  --grid-line: rgb(92 225 132 / 0.17);
-  --grid-glow: rgb(33 154 79 / 0.13);
   --grit-light: rgb(255 255 255 / 0.085);
   --grit-warm: rgb(214 170 69 / 0.055);
   --grit-dark: rgb(0 0 0 / 0.28);
@@ -25,8 +23,6 @@
   --muted: #706b63;
   --accent: #8c8f8f;
   --line: #d8d8d2;
-  --grid-line: rgb(26 112 61 / 0.13);
-  --grid-glow: rgb(48 142 83 / 0.09);
   --grit-light: rgb(255 255 255 / 0.46);
   --grit-warm: rgb(82 78 70 / 0.11);
   --grit-dark: rgb(40 38 34 / 0.13);
@@ -72,16 +68,6 @@ body::before {
     13px 11px,
     9px 10px;
   opacity: 0.96;
-}
-
-:root:not([data-background="texture"]) body::before {
-  background-image:
-    radial-gradient(ellipse at 75% 20%, var(--grid-glow), transparent 65%),
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-position: center top;
-  background-size: 100% 100%, 40px 40px, 40px 40px;
-  mask-image: linear-gradient(to bottom, #000, transparent 90%);
 }
 
 a {
@@ -141,19 +127,10 @@ nav {
   border-color: var(--accent);
 }
 
-.appearance-controls {
-  display: flex;
-  gap: 12px;
-}
-
-.appearance-toggle {
+.theme-toggle {
   color: var(--accent);
   padding-left: 0;
   padding-right: 0;
-}
-
-.appearance-toggle[aria-pressed="true"] {
-  border-color: var(--accent);
 }
 
 .resume-menu {

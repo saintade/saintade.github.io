@@ -20,9 +20,6 @@ const path = Astro.url.pathname;
           document.documentElement.dataset.theme = "light";
           document.querySelector("[data-favicon]")?.setAttribute("href", "/favicon.svg");
         }
-        if (localStorage.getItem("background") === "texture") {
-          document.documentElement.dataset.background = "texture";
-        }
       } catch {
         // The site also works when storage is unavailable.
       }
@@ -77,14 +74,9 @@ const path = Astro.url.pathname;
             }
           </div>
         </details>
-        <div class="appearance-controls">
-          <button class="nav-link appearance-toggle" type="button" data-theme-toggle>
-            light
-          </button>
-          <button class="nav-link appearance-toggle" type="button" data-background-toggle aria-pressed="true">
-            grid
-          </button>
-        </div>
+        <button class="nav-link theme-toggle" type="button" data-theme-toggle>
+          light
+        </button>
       </nav>
     </header>
 
@@ -93,7 +85,6 @@ const path = Astro.url.pathname;
     </main>
     <script is:inline>
       const toggle = document.querySelector("[data-theme-toggle]");
-      const backgroundToggle = document.querySelector("[data-background-toggle]");
       const root = document.documentElement;
       const themeFavicon = document.querySelector("[data-favicon]");
 
@@ -133,22 +124,6 @@ const path = Astro.url.pathname;
 
       toggle.addEventListener("click", () => {
         setTheme(root.dataset.theme === "light" ? "dark" : "light");
-      });
-
-      function updateBackgroundToggle() {
-        backgroundToggle.setAttribute("aria-pressed", String(root.dataset.background !== "texture"));
-      }
-
-      updateBackgroundToggle();
-      backgroundToggle.addEventListener("click", () => {
-        const showGrid = root.dataset.background === "texture";
-        if (showGrid) {
-          delete root.dataset.background;
-        } else {
-          root.dataset.background = "texture";
-        }
-        savePreference("background", showGrid ? "grid" : "texture");
-        updateBackgroundToggle();
       });
 
       const resumeMenu = document.querySelector("[data-resume-menu]");
